@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,array,tabularx,caption,setspace}
+\usepackage[margin=2.2cm]{geometry}\usepackage[round,authoryear]{natbib}\usepackage[hidelinks]{hyperref}\usepackage{xurl}
+\captionsetup{font=small,labelfont=bf}\setstretch{1.03}\graphicspath{{generado/}}
+\newcommand{\nota}[1]{\par\vspace{2pt}\begin{minipage}{0.97\linewidth}\footnotesize #1\end{minipage}}
+\input{generado/numeros}
+\makeatletter\newcommand{\filas}[1]{\@@input generado/#1 }\makeatother
+\title{\textbf{¿Quién le transfiere a quién en el Mercosur?}\\[4pt]\large Una medición de las rentas arancelarias entre Argentina y Brasil, 2001--2023}
+\author{Thomas J. Acuña Becerra\thanks{Facultad de Ciencias Económicas, Universidad Nacional de Córdoba (FCE-UNC). Se utilizó asistencia de inteligencia artificial (Claude, de Anthropic) para programar, auditar los cálculos, buscar bibliografía y redactar. La responsabilidad por el contenido es del autor.}}
+\date{Diciembre de 2026}
+\hypersetup{pdftitle={¿Quién le transfiere a quién en el Mercosur? Rentas arancelarias entre Argentina y Brasil, 2001-2023},pdfauthor={Thomas J. Acuña Becerra}}
+\begin{document}\vspace*{-1.2cm}{\let\newpage\relax\maketitle}
+\begin{abstract}\noindent
+Cuando Argentina exime a Brasil del arancel que cobra al resto del mundo, renuncia a recaudar y puede terminar pagando más caro lo que un tercero vendería más barato. Brasil hace lo mismo con Argentina. Este trabajo mide ambas cesiones, producto por producto, bajo el supuesto extremo de que todo el margen arancelario queda en manos del exportador. Argentina cede en promedio USD~\brutaA{} millones por año, pero recibe USD~\brutaB{} millones. El saldo es de USD~\netoProm{} millones anuales hacia Brasil (\netoPct\% de lo importado), cambia de signo según el año y en 2020--2023 es levemente favorable a la Argentina (USD~\netoRecAbs{} millones). Fuera del sector automotor el saldo favorece a Brasil en \sinPos{} de 23 años. El resultado depende más de cuánto del arancel se traslada a precios, algo que aquí no se estima, que de cualquier decisión de datos.
+\end{abstract}
+
+\section{La pregunta}
+En julio de 2026 el economista Lucas Llach sostuvo que el Mercosur es un sistema por el que los argentinos les «regalan» a los brasileños unos 1.500 millones de dólares por año, y aclaró que no era una estimación sino una invitación a hacerla \citep{llach2026}. Su argumento tiene dos partes. Argentina le compra a Brasil sobre todo industria, que paga aranceles altos, y le vende sobre todo agro, que paga aranceles bajos. Además, le compra más de lo que le vende.
+
+La pregunta importa más allá de la cifra. Si la transferencia es grande y de signo estable, es un costo permanente que cualquier renegociación del bloque debería poner sobre la mesa. Si es chica, o si se compensa, la discusión sobre el Mercosur pasa por otro lado: el nivel del arancel externo, la eficiencia, el poder de negociación con terceros. Este informe responde al ejercicio propuesto y muestra de qué depende la respuesta.
+
+\section{Qué se mide y por qué}
+\subsection{De la creación y el desvío de comercio a la renta arancelaria}
+\citet{viner1950} distinguió entre el comercio que una unión aduanera crea y el que desvía desde un proveedor externo más eficiente hacia un socio. Había al menos tres formas de llevar esa idea a los datos. La primera es estimar cuánto comercio se desvió. \citet{yeats1998} comparó la orientación regional de las exportaciones del bloque con sus ventajas comparativas, y \citet{moncarz2010} estimaron, para 1991--2004, un efecto compatible con desvío en Argentina y Uruguay, pero no en Brasil. La segunda es observar precios: \citet{chang2002} encontraron que los exportadores excluidos bajaron sus precios en Brasil al perder la igualdad de trato. La tercera es contable: calcular cuánta renta arancelaria cambia de manos dadas las cantidades observadas.
+
+Se eligió la tercera porque es la que responde a la pregunta planteada, y porque puede hacerse con datos públicos y con todos los productos. El costo de esa elección es explícito: no identifica un efecto causal. Dice cuánto \emph{podría} transferirse, no cuánto se transfirió.
+
+La base teórica está en \citet{panagariya2000}. Si la unión es pequeña frente al mundo y el país sigue importando también desde terceros, el precio interno es el mundial más el arancel. El socio, exento, vende a ese precio y se queda con lo que antes era recaudación. De ahí salen dos resultados que coinciden con las dos partes del argumento de Llach: con comercio equilibrado pierde el país de aranceles más altos, y con aranceles iguales pierde el que tiene déficit bilateral.
+
+\subsection{Especificación}
+Sean $m_{kt}$ las compras argentinas a Brasil del producto $k$ en el año $t$, $x_{kt}$ las ventas argentinas a Brasil, y $\tau^A_{kt}$ y $\tau^B_{kt}$ los aranceles que cada país cobra a terceros (nación más favorecida, NMF). Las rentas cedidas son
+\begin{equation}
+T^A_t=\sum_k \tau^A_{kt}\,m_{kt},\qquad T^B_t=\sum_k \tau^B_{kt}\,x_{kt},\qquad N_t=T^A_t-T^B_t. \label{eq:neto}
+\end{equation}
+Un $N_t$ positivo indica una transferencia neta de Argentina a Brasil. Con $M_t$ y $X_t$ los totales y $\bar\tau^A_t=T^A_t/M_t$, $\bar\tau^B_t=T^B_t/X_t$ los aranceles medios ponderados por comercio, se cumple exactamente
+\begin{equation}
+N_t=\underbrace{X_t\,(\bar\tau^A_t-\bar\tau^B_t)}_{\text{diferencia de aranceles}}+\underbrace{\bar\tau^A_t\,(M_t-X_t)}_{\text{déficit bilateral}}. \label{eq:desc}
+\end{equation}
+El primer término compara las canastas sobre el comercio que se compensa; el segundo valúa el excedente de compras. La base del primer término no es indistinta: si se usa $M_t$, el déficit debe valuarse con $\bar\tau^B_t$ para que la suma siga siendo $N_t$. Una versión previa de este trabajo mezclaba ambas (sección~\ref{sec:audit}).
+
+La ecuación~\eqref{eq:neto} supone que el exportador se apropia de todo el margen. Si se apropia de una fracción $\phi$, el saldo es $\phi_A T^A_t-\phi_B T^B_t$. Las rentas brutas son, por lo tanto, cotas superiores; el saldo neto no lo es, porque depende de la diferencia entre las dos fracciones.
+
+\section{Datos y decisiones}
+\paragraph{Comercio.} Los flujos provienen de Comex Stat, la base oficial brasileña \citep{comexstat}, a ocho dígitos de la nomenclatura común, en dólares FOB. Se la prefirió a Comtrade, que exigía una clave de acceso, y a BACI, que obliga a bajar la matriz mundial completa. Una sola fuente registra las dos direcciones, aunque desde la mirada de un solo país.
+
+\paragraph{Aranceles.} Se usan los aranceles NMF de UNCTAD-TRAINS, consultados en WITS \citep{wits}, a seis dígitos del Sistema Armonizado (SA). La serie termina en 2023, y eso fija el período. El cruce directo cubre en promedio \cobMedia\% del valor anual. Los mínimos coinciden con cambios de versión del SA: \cobA\% en las importaciones de \anioCobA{} y \cobB\% en las exportaciones de \anioCobB. A esos productos se les asigna el arancel del año más cercano con el mismo código o, si no existe, el promedio de su partida.
+
+\paragraph{El arancel automotor argentino.} Esta es la decisión que más pesa. Según TRAINS, el arancel argentino a los autos salta de 35\% a alrededor de 20\% y vuelve varias veces (figura~\ref{fig:autos}), y lo mismo ocurre con ómnibus, camiones, chasis, remolques y carrocerías en los mismos años (\sospechosos). El acuerdo automotor entre ambos países fija 35\% para esos productos cuando vienen de afuera \citep[art.~3]{ace14}, y la \citet{omc2013} ubica a ciertos vehículos entre los productos con mayor protección en Argentina. La explicación más probable es que la fuente alterne entre el arancel común general y el efectivamente aplicado, pero es una inferencia: no se pudo contrastar cada año con la norma. En los años afectados se usa el valor que la propia Argentina informa en el año no afectado más cercano. La tabla~\ref{tab:puente} y la figura~\ref{fig:rob} muestran qué pasa si no se corrige.
+
+\begin{figure}[htb]\centering\includegraphics[width=.86\linewidth]{f2_autos_trains}
+\caption{Arancel NMF a automóviles informado por TRAINS}\label{fig:autos}
+\nota{Promedio de las subpartidas 8703.22 y 8703.23. Fuente: elaboración propia con datos de WITS-TRAINS.}\end{figure}
+
+\paragraph{Sin inferencia estadística.} Se usa el universo del comercio registrado, no una muestra, y no se estima ningún parámetro poblacional. No corresponde, entonces, informar errores estándar ni pruebas de hipótesis. La incertidumbre relevante es de supuestos y de calidad del dato, y se la trata con escenarios.
+
+\section{Resultados}
+\subsection{Dos cesiones grandes que casi se compensan}
+Argentina cede en promedio USD~\brutaA{} millones por año y Brasil USD~\brutaB{} millones: por cada 100 dólares que cede Argentina recibe \devuelve. El saldo medio es de USD~\netoProm{} millones hacia Brasil, equivalente a \netoPct\% de las importaciones argentinas desde ese país. Es una cuarta parte de los USD~\diezProm{} millones que da la regla ilustrativa de 10\% de las importaciones.
+
+\begin{figure}[htb]\centering\includegraphics[width=.92\linewidth]{f1_brutas_neto}
+\caption{Rentas arancelarias cedidas y saldo neto}\label{fig:neto}
+\nota{Supone traslado completo del arancel al precio del exportador. Dólares corrientes. Fuente: elaboración propia con datos de Comex Stat y WITS-TRAINS.}\end{figure}
+
+El promedio esconde mucha variación (figura~\ref{fig:neto}). El saldo es positivo en \positivos{} de 23 años, va de USD~\netoMin{} millones en \anioMin{} a USD~\netoMax{} millones en \anioMax, y el trienio 2016--2018 explica \concentra\% del total acumulado. En 2020--2023 el signo se invierte: USD~\netoRec{} millones por año. Es un número cercano a cero en relación con los flujos, no evidencia de que ahora «gane» la Argentina.
+
+\subsection{Pesa el déficit, no la canasta}
+\begin{table}[htb]\centering\small\caption{Rentas arancelarias y descomposición, promedios anuales (millones de USD)}\label{tab:per}
+\setlength{\tabcolsep}{4.6pt}\begin{tabular}{lrrrrrrrrr}\toprule
+& \multicolumn{2}{c}{Comercio} & \multicolumn{2}{c}{Arancel medio (\%)} & \multicolumn{2}{c}{Renta cedida} & \multicolumn{2}{c}{Descomposición} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Período & $M$ & $X$ & $\bar\tau^A$ & $\bar\tau^B$ & $T^A$ & $T^B$ & Aranceles & Déficit & Saldo $N$\\\midrule
+\filas{periodos}\bottomrule\end{tabular}
+\nota{$M$: importaciones argentinas desde Brasil; $X$: exportaciones argentinas a Brasil. Los componentes se calculan por año con la ecuación~\eqref{eq:desc} y luego se promedian; las sumas pueden diferir por redondeo.}\end{table}
+
+La primera parte del argumento, que Argentina compra bienes de arancel alto y vende bienes de arancel bajo, se cumple en \aniosAsim{} de 23 años, los \ultAsim{} primeros (2001--2008) y \excep. En el período completo el arancel medio ponderado es de \tauA\% sobre lo que Argentina compra y \tauB\% sobre lo que vende. El componente de aranceles suma USD~\asimProm{} millones por año, y el de déficit USD~\defProm{} millones (tabla~\ref{tab:per} y figura~\ref{fig:desc}). El saldo hacia Brasil proviene, en promedio, enteramente del desequilibrio comercial.
+
+El resultado no se debe a que los países tengan listas distintas: si se aplica la lista brasileña a las dos canastas, el arancel de lo que Argentina compra supera al de lo que vende también en \aniosComun{} años. Lo que cambió es la canasta. Los vehículos y autopartes pasaron de \xAutoIni\% de las exportaciones argentinas a Brasil en 2001--2004 a \xAutoRec\% en 2020--2023. La imagen de una Argentina que le vende agro a Brasil describe mal el comercio de las últimas dos décadas.
+
+\begin{figure}[htb]\centering\includegraphics[width=.92\linewidth]{f3_descomposicion}
+\caption{Descomposición del saldo neto}\label{fig:desc}
+\nota{Componentes de la ecuación~\eqref{eq:desc}. Fuente: elaboración propia con datos de Comex Stat y WITS-TRAINS.}\end{figure}
+
+\subsection{El sector automotor}
+Sin el capítulo 87, la primera parte del argumento se cumple en \sinAsim{} de 23 años (\sinTauA\% contra \sinTauB\%) y el saldo es positivo en todos salvo \sinNeg. El promedio es de USD~\sinProm{} millones en el período completo y USD~\sinRec{} millones en 2020--2023. En esos cuatro años el comercio automotor deja USD~\autoRecAbs{} millones por año a favor de Argentina y es lo que invierte el signo del total; en el promedio de 23 años su aporte es casi nulo (tabla~\ref{tab:cap}).
+
+Hay un argumento para mirar el resultado sin autos. Es un comercio administrado: el acuerdo bilateral limita cuánto puede importar cada país por cada dólar que exporta \citep{ace14}. Con cupos, el margen no necesariamente va al exportador, y dentro de una misma terminal puede ser solo un precio de transferencia. Pero excluir el rubro más grande después de ver que cambia el signo sería elegir la muestra por su resultado. Por eso la estimación principal lo incluye y el caso sin autos se presenta como una lectura alternativa: equivale a suponer que en ese sector no hay renta en ninguna dirección.
+
+\begin{table}[htb]\centering\small\caption{Capítulos que más pesan, promedio 2001--2023 (millones de USD por año)}\label{tab:cap}
+\begin{tabular}{llrrrrr}\toprule
+Cap. & Descripción & $M$ & $X$ & $T^A$ & $T^B$ & Saldo\\\midrule
+\filas{capitulos}\bottomrule\end{tabular}
+\nota{Capítulo 87 y los ocho restantes de mayor saldo absoluto. Capítulos del Sistema Armonizado.}\end{table}
+
+\section{¿De qué depende el resultado?}
+\subsection{Decisiones de datos y de cálculo}
+La figura~\ref{fig:rob} resume las alternativas. El promedio de 2001--2023 es positivo en todas, casi siempre entre unos USD~300 y 370 millones. La excepción es no corregir el arancel automotor, que lo baja a USD~\fueraTrains{} millones. El promedio de 2020--2023, en cambio, es negativo o nulo en todos los casos que incluyen autos y positivo en los que los excluyen. La conclusión sobre los años recientes depende de cómo se trate a ese sector.
+
+Una de las variantes corrige un problema conceptual. Si el exportador ya cobra el precio encarecido, el valor FOB observado incluye el margen y la renta es $\tau/(1+\tau)$ por dólar, no $\tau$. El saldo medio pasa a USD~\rentaProm{} millones y el reciente a USD~\rentaRec. La versión principal mantiene $\tau$ porque es la definición de la pregunta original.
+
+\begin{figure}[htb]\centering\includegraphics[width=\linewidth]{f4_robustez}
+\caption{Saldo neto promedio bajo especificaciones alternativas}\label{fig:rob}
+\nota{Positivo: de Argentina a Brasil. La exclusión de la soja se debe a que buena parte podría importarse para procesar y reexportar, sin pagar arancel. Fuente: elaboración propia.}\end{figure}
+
+\subsection{El traslado a precios}
+Es el supuesto decisivo. La tabla~\ref{tab:phi} recalcula el saldo para distintas fracciones del margen apropiadas por los exportadores de cada país. Si los exportadores argentinos capturan todo su margen, el saldo se anula cuando los brasileños capturan \umbral\% del suyo: una diferencia modesta alcanza para cambiar el signo. Para llegar a los USD~1.500 millones de la cifra original haría falta que los exportadores brasileños capturaran todo el margen y los argentinos apenas \phiB\% (\phiBrec\% con los flujos de 2020--2023).
+
+\begin{table}[htb]\centering\small\caption{Saldo neto promedio 2001--2023 según el traslado a precios (millones de USD)}\label{tab:phi}
+\begin{tabular}{l*{4}{>{\raggedleft\arraybackslash}p{1.7cm}}}\toprule
+Margen capturado por & \multicolumn{4}{c}{Margen capturado por exportadores argentinos ($\phi_B$)}\\\cmidrule(l){2-5}
+exportadores brasileños ($\phi_A$) & 25\% & 50\% & 75\% & 100\%\\\midrule
+\filas{traspaso}\bottomrule\end{tabular}\end{table}
+
+¿Es plausible una asimetría así? Aquí empieza la conjetura. \citet{moncarz2010} encuentran desvío en Argentina y no en Brasil, lo que sugiere que una parte mayor de las compras argentinas reemplazó a proveedores externos más baratos y se paga por encima del precio mundial. \citet{chang2002} hallan que los terceros bajaron sus precios en Brasil para competir, lo que achica el margen que puede capturar un socio en ese mercado. Ambas piezas apuntan a una transferencia neta mayor que la estimación principal. Pero ninguna mide el traslado en este período ni la comparación entre los dos países, y no alcanzan para elegir una celda de la tabla.
+
+\subsection{Qué corrigió la auditoría}\label{sec:audit}
+Una versión preliminar de este ejercicio, de julio de 2026, daba USD~\oriCon{} millones para 2020--2023 con autos y USD~\oriSin{} millones sin ellos. Se la reprodujo desde los datos crudos con exactitud y se le corrigieron tres problemas (tabla~\ref{tab:puente}). Los aranceles se promediaban por capítulo sin ponderar, de modo que una línea sin comercio pesaba igual que los autos. La descomposición usaba $M$ como base del primer término y valuaba el déficit con $\bar\tau^A$, por lo que no sumaba el saldo neto, y además contaba los superávits como cero. Y el arancel automotor de TRAINS se tomaba sin revisar, lo que llevó a la conclusión equivocada de que Brasil protege a sus autos más que Argentina.
+
+\begin{table}[htb]\centering\small\caption{De la versión preliminar a la corregida (millones de USD por año)}\label{tab:puente}
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Con automotor} & \multicolumn{2}{c}{Sin automotor}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Paso (acumulativo) & 2001--23 & 2020--23 & 2001--23 & 2020--23\\\midrule
+\filas{puente}\bottomrule\end{tabular}\end{table}
+
+\section{Limitaciones y extensiones}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{No es un cálculo de bienestar.} Quedan afuera la creación de comercio, las economías de escala, la variedad y el costo de la protección local.
+\item \textbf{El contrafactual es parcial.} Se mantienen fijos cantidades y aranceles. Fuera del bloque, Argentina podría elegir otros.
+\item \textbf{Arancel legal no es arancel pagado.} No se consideran regímenes de admisión temporaria, reducciones para bienes de capital, excepciones transitorias ni la reducción de la preferencia automotriz cuando se exceden los límites del acuerdo \citep{ace14}. Todo eso achica el margen en los dos países.
+\item \textbf{El flete.} Brasil tiene una ventaja de cercanía que no depende del Mercosur. Parte del comercio existiría igual, sin renta asociada.
+\item \textbf{Fuente única.} Los flujos son los registrados por Brasil. No se los contrastó con INDEC. TRAINS no llega a 2024; con los aranceles de 2023, el saldo de ese año sería de USD~\provis{} millones, dato solo indicativo.
+\end{itemize}
+La extensión natural es estimar el traslado con valores unitarios de importación por origen, al estilo de \citet{chang2002}, y restringir el cálculo a los productos en que cada país sigue comprando a terceros, que es donde la teoría predice que el margen se convierte en renta. \citet{moncarz2016} ofrecen el complemento de largo plazo: encuentran que las preferencias ayudaron a Brasil a exportar bienes sofisticados en los que no tenía ventaja comparativa mundial, y no a los socios menores. Si ese es el costo principal, no aparece en un saldo de rentas.
+
+\section{Conclusiones}
+Si los exportadores capturan todo el margen arancelario, Argentina cede a Brasil USD~\brutaA{} millones por año y recibe USD~\brutaB{} millones. El saldo es de unos USD~\netoProm{} millones en promedio, chico frente al comercio, inestable y nulo o levemente favorable a la Argentina en los últimos años. La intuición sobre las canastas vale para el comercio no automotor, en todos los años, pero para el total dejó de valer en 2009, salvo en \excep. La cifra de USD~1.500 millones no es imposible: requiere que los exportadores brasileños capturen mucho más margen que los argentinos. Esa es la pregunta empírica que queda abierta, y la que decidiría la discusión.
+
+\clearpage
+\begin{thebibliography}{99}\setlength{\itemsep}{5pt}
+\bibitem[ACE 14(2008)]{ace14} ACE 14 (2008). \emph{Acuerdo de Complementación Económica N.º 14 entre Argentina y Brasil, Trigésimo Octavo Protocolo Adicional: Acuerdo sobre la Política Automotriz Común}. ALADI. Prorrogado por el Cuadragésimo Cuarto Protocolo Adicional (2020). \url{https://www.afip.gov.ar/genericos/documentos/normativa/ACE%20N%C2%B0%2014-38-e%20pdf.pdf}
+\bibitem[Banco Mundial(2026)]{wits} Banco Mundial (2026). \emph{World Integrated Trade Solution (WITS): UNCTAD TRAINS}. Consulta: 31 de julio de 2026. \url{https://wits.worldbank.org}
+\bibitem[Chang y Winters(2002)]{chang2002} Chang, W. y Winters, L. A. (2002). How Regional Blocs Affect Excluded Countries: The Price Effects of MERCOSUR. \emph{American Economic Review}, 92(4), 889--904.
+\bibitem[Llach(2026)]{llach2026} Llach, L. [@lucasllach] (27 de julio de 2026). Qué lindo se está poniendo para irse del Cercosur [hilo]. X. \url{https://x.com/lucasllach/status/2081864441893687305}
+\bibitem[MDIC(2026)]{comexstat} MDIC (2026). \emph{Comex Stat: estadísticas de comercio exterior de Brasil}. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. Consulta: 31 de julio de 2026. \url{https://api-comexstat.mdic.gov.br/docs}
+\bibitem[Moncarz y Vaillant(2010)]{moncarz2010} Moncarz, P. E. y Vaillant, M. (2010). Who Wins in South-South Trade Agreements? New Evidence for MERCOSUR. \emph{Journal of Applied Economics}, 13(2), 305--334.
+\bibitem[Moncarz et~al.(2016)]{moncarz2016} Moncarz, P., Olarreaga, M. y Vaillant, M. (2016). Regionalism as Industrial Policy: Evidence from MERCOSUR. \emph{Review of Development Economics}, 20(1), 359--373.
+\bibitem[OMC(2013)]{omc2013} OMC (2013). \emph{Trade Policy Review: Argentina. Report by the Secretariat}. WT/TPR/S/277. Organización Mundial del Comercio. \url{https://www.wto.org/english/tratop_e/tpr_e/s277_sum_e.pdf}
+\bibitem[Panagariya(2000)]{panagariya2000} Panagariya, A. (2000). Preferential Trade Liberalization: The Traditional Theory and New Developments. \emph{Journal of Economic Literature}, 38(2), 287--331.
+\bibitem[Viner(1950)]{viner1950} Viner, J. (1950). \emph{The Customs Union Issue}. Nueva York: Carnegie Endowment for International Peace.
+\bibitem[Yeats(1998)]{yeats1998} Yeats, A. J. (1998). Does Mercosur's Trade Performance Raise Concerns about the Effects of Regional Trade Arrangements? \emph{World Bank Economic Review}, 12(1), 1--28.
+\end{thebibliography}
+\end{document}
